@@ -2,6 +2,7 @@ local map = require('lazyconfig.util').map_with_desc
 
 return {
 	'ask-786/translate.nvim',
+	enabled = false,
 	config = function()
 		local translate = require('translate')
 
