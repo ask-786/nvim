@@ -66,10 +66,10 @@ map('n', '<leader>cp', function()
 end, 'Copy Relative Path')
 
 -- Swap word/letter under cursor with its neighbour (supports count and `.`)
-map('n', 'gsw', swap('word', 1), '[S]wap [W]ord with next', { expr = true })
-map('n', 'gsW', swap('word', -1), '[S]wap [W]ord with prev', { expr = true })
-map('n', 'gsl', swap('char', 1), '[S]wap [L]etter with next', { expr = true })
-map('n', 'gsL', swap('char', -1), '[S]wap [L]etter with prev', { expr = true })
+map('n', '<A-w>', swap('word', 1), '[S]wap [W]ord with next', { expr = true })
+map('n', '<A-S-w>', swap('word', -1), '[S]wap [W]ord with prev', { expr = true })
+map('n', '<A-x>', swap('char', 1), '[S]wap [L]etter with next', { expr = true })
+map('n', '<A-S-x>', swap('char', -1), '[S]wap [L]etter with prev', { expr = true })
 
 -- Incremental selection, using Neovim's built-in treesitter `an`/`in` mappings
 map('x', '(', 'an', 'Expand selection to parent node', { remap = true })
