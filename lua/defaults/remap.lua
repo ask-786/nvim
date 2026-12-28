@@ -1,5 +1,6 @@
 local map = require('lazyconfig.util').map_with_desc
 local open_parallel_file = require('lazyconfig.util').open_parallel_file
+local swap = require('lazyconfig.util.swap').swap
 
 vim.g.mapleader = ' '
 
@@ -63,3 +64,13 @@ map('n', '<leader>ty', open_parallel_file('html', 'ts'), '')
 map('n', '<leader>cp', function()
 	vim.fn.setreg('+', vim.fn.expand('%'))
 end, 'Copy Relative Path')
+
+-- Swap word/letter under cursor with its neighbour (supports count and `.`)
+map('n', 'gsw', swap('word', 1), '[S]wap [W]ord with next', { expr = true })
+map('n', 'gsW', swap('word', -1), '[S]wap [W]ord with prev', { expr = true })
+map('n', 'gsl', swap('char', 1), '[S]wap [L]etter with next', { expr = true })
+map('n', 'gsL', swap('char', -1), '[S]wap [L]etter with prev', { expr = true })
+
+-- Incremental selection, using Neovim's built-in treesitter `an`/`in` mappings
+map('x', '(', 'an', 'Expand selection to parent node', { remap = true })
+map('x', ')', 'in', 'Shrink selection to child node', { remap = true })
