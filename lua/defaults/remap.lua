@@ -1,6 +1,7 @@
 local map = require('lazyconfig.util').map_with_desc
 local open_parallel_file = require('lazyconfig.util').open_parallel_file
 local swap = require('lazyconfig.util.swap').swap
+local select = require('lazyconfig.util.select').select
 
 vim.g.mapleader = ' '
 
@@ -74,3 +75,9 @@ map('n', '<A-S-x>', swap('char', -1), '[S]wap [L]etter with prev', { expr = true
 -- Incremental selection, using Neovim's built-in treesitter `an`/`in` mappings
 map('x', '(', 'an', 'Expand selection to parent node', { remap = true })
 map('x', ')', 'in', 'Shrink selection to child node', { remap = true })
+
+-- Select from the cursor, which stays where it is (supports count)
+map({ 'n', 'x' }, '<A-e>', select('word', 1), 'Select forward by word')
+map({ 'n', 'x' }, '<A-S-e>', select('word', -1), 'Select backward by word')
+map({ 'n', 'x' }, '<A-v>', select('char', 1), 'Select forward by letter')
+map({ 'n', 'x' }, '<A-S-v>', select('char', -1), 'Select backward by letter')
